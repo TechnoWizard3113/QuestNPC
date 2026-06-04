@@ -1,0 +1,123 @@
+# ============================================================
+#  QuestNPC - quests.yml
+#  Define all your quests here. Each key is a unique quest ID.
+# ============================================================
+#
+# QUEST TYPES:
+#   KILL   - Kill a certain number of mobs
+#   GATHER - Collect a certain number of items
+#   CHAIN  - Complete multiple steps in order
+#
+# REWARD TYPES:
+#   exp    - Experience points
+#   money  - Vault money (requires Vault)
+#   item   - Give a specific item
+#   command- Run a console command (%player% = player name)
+#
+# ============================================================
+
+example_kill_quest:
+  name: "Goblin Slayer"
+  description: "The woods are overrun! Kill 10 zombies and report back."
+  type: KILL
+  # The NPC id (defined in npcs.yml) that gives/accepts this quest
+  npc: old_wizard
+  # Mob type to kill (matches Bukkit EntityType enum)
+  target-mob: ZOMBIE
+  target-amount: 10
+  # Optional: custom display name the mob must have (leave blank = any)
+  target-name: ""
+  rewards:
+    exp: 150
+    items:
+      - type: IRON_SWORD
+        amount: 1
+        name: "&7Zombie Slayer"
+        lore:
+          - "&8A blade stained with undead filth."
+  # Dialog shown when player accepts the quest
+  dialog-start:
+    - "&eTraveler! The dead walk again in the forest."
+    - "&eSlaughter 10 of them and I shall reward you handsomely."
+  # Dialog shown when player completes the quest
+  dialog-complete:
+    - "&eExcellent work! The village sleeps soundly tonight."
+  # Optional prerequisite quest IDs (all must be completed first)
+  requires: []
+
+example_gather_quest:
+  name: "Potion Ingredients"
+  description: "Collect 5 spider eyes for the alchemist."
+  type: GATHER
+  npc: alchemist
+  target-item: SPIDER_EYE
+  target-amount: 5
+  # If true, items are taken from inventory on completion
+  consume-items: true
+  rewards:
+    exp: 75
+    items:
+      - type: POTION
+        amount: 2
+        potion-effect: SPEED
+        name: "&bSwiftness Potion"
+  dialog-start:
+    - "&dI need spider eyes for my experiments."
+    - "&dBring me 5 and I'll brew something useful for you."
+  dialog-complete:
+    - "&dPerfect specimens! Here, take these potions."
+  requires: []
+
+example_chain_quest:
+  name: "The Hero's Journey"
+  description: "A multi-step quest to prove your worth."
+  type: CHAIN
+  npc: quest_master
+  # Steps are completed in order. Each step is a mini-quest.
+  steps:
+    - id: step_1
+      name: "Step 1: Gather Oak Wood"
+      type: GATHER
+      target-item: OAK_LOG
+      target-amount: 16
+      consume-items: true
+      dialog-start:
+        - "&6First, you must gather 16 oak logs."
+      dialog-complete:
+        - "&6Good. Now onto the next task."
+    - id: step_2
+      name: "Step 2: Slay Skeletons"
+      type: KILL
+      target-mob: SKELETON
+      target-amount: 5
+      dialog-start:
+        - "&6Now prove your combat skill. Kill 5 skeletons."
+      dialog-complete:
+        - "&6Impressive. You are nearly worthy."
+    - id: step_3
+      name: "Step 3: Return to Master"
+      type: GATHER
+      target-item: BONE
+      target-amount: 1
+      consume-items: false
+      dialog-start:
+        - "&6Bring me a bone as proof of your deeds."
+      dialog-complete:
+        - "&6You have proven yourself, hero!"
+  rewards:
+    exp: 500
+    items:
+      - type: DIAMOND_SWORD
+        amount: 1
+        name: "&bHero's Blade"
+        lore:
+          - "&7Forged through trials and tribulation."
+          - "&6+10 Attack Damage"
+        enchantments:
+          SHARPNESS: 3
+          UNBREAKING: 2
+  dialog-start:
+    - "&6Welcome, adventurer. Prove yourself worthy of my title."
+  dialog-complete:
+    - "&6You have completed The Hero's Journey. Well done!"
+  requires: []

@@ -1,0 +1,48 @@
+# ============================================================
+#  QuestNPC - npcs.yml
+#  Define your NPCs here. Each key is a unique NPC ID.
+#  Locations are set in-game with /questnpc create <id>
+# ============================================================
+
+old_wizard:
+  name: "&5Old Wizard"
+  # Entity type for the NPC (PLAYER gives a human skin, VILLAGER gives villager, etc.)
+  entity-type: VILLAGER
+  # Villager profession (only used if entity-type is VILLAGER)
+  villager-profession: CLERIC
+  # Location is saved here automatically when you use /questnpc create
+  location:
+    world: world
+    x: 0.0
+    y: 64.0
+    z: 0.0
+    yaw: 0.0
+  # List of quest IDs this NPC offers
+  quests:
+    - example_kill_quest
+
+alchemist:
+  name: "&dAlchemist Mira"
+  entity-type: VILLAGER
+  villager-profession: FARMER
+  location:
+    world: world
+    x: 10.0
+    y: 64.0
+    z: 0.0
+    yaw: 90.0
+  quests:
+    - example_gather_quest
+
+quest_master:
+  name: "&6Quest Master"
+  entity-type: VILLAGER
+  villager-profession: WEAPONSMITH
+  location:
+    world: world
+    x: -10.0
+    y: 64.0
+    z: 0.0
+    yaw: 180.0
+  quests:
+    - example_chain_quest

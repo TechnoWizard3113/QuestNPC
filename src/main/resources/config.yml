@@ -1,0 +1,34 @@
+# QuestNPC Configuration
+
+# Message prefix shown in chat
+prefix: "&8[&6QuestNPC&8]&r "
+
+# NPC Settings
+npc:
+  # Skin texture for all quest NPCs (leave blank for default Steve)
+  default-skin: ""
+  # Name color for NPCs
+  name-color: "&e"
+  # Show quest indicator above NPC head
+  show-quest-indicator: true
+  # Symbol shown above NPC when they have an available quest
+  quest-available-symbol: "&a&l❕"
+  # Symbol shown above NPC when player has a quest in progress with this NPC
+  quest-in-progress-symbol: "&e&l❓"
+  # Symbol shown above NPC when player can turn in a quest
+  quest-complete-symbol: "&6&l❗"
+
+# Quest Settings
+quests:
+  # How often (in seconds) to check quest progress
+  update-interval: 30
+  # Allow players to abandon quests
+  allow-abandon: true
+  # Cooldown (in seconds) before player can re-do a completed quest. 0 = no repeat
+  repeat-cooldown: 0
+
+# Particle effects
+particles:
+  enabled: true
+  # Particle type above NPCs (see Bukkit Particle enum)
+  npc-particle: HAPPY_VILLAGER

@@ -1,0 +1,23 @@
+name: QuestNPC
+version: ${project.version}
+main: com.questnpc.QuestNPCPlugin
+api-version: 26.1
+description: Custom NPCs with quests
+authors: [QuestNPC]
+
+commands:
+  questnpc:
+    description: Main QuestNPC command
+    aliases: [qnpc]
+    usage: /questnpc <create|delete|list|addquest|info>
+  quest:
+    description: Player quest commands
+    usage: /quest <list|active|abandon>
+
+permissions:
+  questnpc.admin:
+    description: Access to all admin commands
+    default: op
+  questnpc.player:
+    description: Access to player quest commands
+    default: true
